@@ -1,7 +1,9 @@
 <div class="encabezado">
   <div>
     <h1>Catálogo de cursos</h1>
-    <p>Elige un curso y reserva tu cupo.</p>
+    <p aria-live="polite">
+      Total de cursos: <strong>{{ cursos.length }}</strong>
+    </p>
   </div>
 
   <label class="buscador">
@@ -14,15 +16,26 @@
       type="search"
       aria-label="Buscar curso o docente"
       placeholder="Buscar curso o docente"
+      [value]="busqueda"
       (input)="busqueda = buscador.value"
     />
   </label>
 </div>
 
+<app-formulario-curso (cursoGuardado)="agregarCurso($event)" />
+
 <section class="cursos" aria-label="Cursos">
   @for (curso of cursosFiltrados; track curso.id) {
-    <app-tarjeta-curso [curso]="curso" />
+    <app-tarjeta-curso [curso]="curso" (eliminar)="eliminarCurso($event)" />
   } @empty {
-    <p class="sin-resultados" role="status">No se encontraron cursos. Prueba con otro nombre.</p>
+    <div class="sin-resultados" role="status">
+      @if (cursos.length === 0) {
+        <img src="logo.svg" alt="" width="48" height="48" />
+        <h2>No hay cursos registrados</h2>
+        <p>Completa el formulario para agregar el primer curso.</p>
+      } @else {
+        <p>No se encontraron cursos. Prueba con otro nombre.</p>
+      }
+    </div>
   }
 </section>

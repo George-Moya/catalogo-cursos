@@ -2,16 +2,17 @@
   <img class="portada" [src]="carpetaImagenes + curso.imagen" alt="" />
 
   <div class="contenido">
-    <h2>{{ curso.nombre }}</h2>
-    <p class="docente">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="12" cy="7.5" r="4" />
-        <path d="M4.5 21v-1.5a5 5 0 0 1 5-5h5a5 5 0 0 1 5 5V21" />
-      </svg>
-      {{ curso.docente }}
-    </p>
-
-    <div class="inscripcion">
+    <div class="datos">
+      <div>
+        <h2>{{ curso.nombre }}</h2>
+        <p class="docente">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="7.5" r="4" />
+            <path d="M4.5 21v-1.5a5 5 0 0 1 5-5h5a5 5 0 0 1 5 5V21" />
+          </svg>
+          {{ curso.docente }}
+        </p>
+      </div>
       <span class="cupos" [class.agotado]="curso.cupos === 0" aria-live="polite">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="9" cy="8" r="3.5" />
@@ -25,7 +26,9 @@
           {{ curso.cupos }} {{ curso.cupos === 1 ? 'cupo' : 'cupos' }}
         }
       </span>
+    </div>
 
+    <div class="acciones">
       <button
         type="button"
         (click)="inscribirse()"
@@ -36,6 +39,18 @@
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M4 12h16m-7-7 7 7-7 7" />
         </svg>
+      </button>
+
+      <button
+        type="button"
+        class="eliminar"
+        (click)="eliminar.emit(curso.id)"
+        [attr.aria-label]="'Eliminar ' + curso.nombre"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7" />
+        </svg>
+        Eliminar
       </button>
     </div>
   </div>

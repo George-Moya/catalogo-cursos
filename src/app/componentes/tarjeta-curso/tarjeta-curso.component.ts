@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { environment } from '../../../environments/environment';
 import { Curso } from '../../modelos/curso';
 
@@ -9,6 +9,8 @@ import { Curso } from '../../modelos/curso';
 })
 export class TarjetaCurso {
   @Input() curso!: Curso;
+  @Output() eliminar = new EventEmitter<number>();
+
   carpetaImagenes = environment.carpetaImagenes;
 
   inscribirse(): void {

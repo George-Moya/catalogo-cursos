@@ -1,0 +1,57 @@
+<form #formulario="ngForm" (ngSubmit)="guardar(formulario)" aria-label="Nuevo curso">
+  <label>
+    Nombre del curso
+    <input
+      type="text"
+      name="nombre"
+      [(ngModel)]="nombre"
+      #campoNombre="ngModel"
+      placeholder="Ej. Inglés básico"
+      required
+      pattern=".*\S.*"
+    />
+    @if (campoNombre.touched && campoNombre.invalid) {
+      <small>Escribe el nombre del curso.</small>
+    }
+  </label>
+
+  <label>
+    Docente
+    <input
+      type="text"
+      name="docente"
+      [(ngModel)]="docente"
+      #campoDocente="ngModel"
+      placeholder="Ej. Ana López"
+      required
+      pattern=".*\S.*"
+    />
+    @if (campoDocente.touched && campoDocente.invalid) {
+      <small>Escribe el nombre del docente.</small>
+    }
+  </label>
+
+  <label>
+    Cupos
+    <input
+      type="number"
+      name="cupos"
+      [(ngModel)]="cupos"
+      #campoCupos="ngModel"
+      placeholder="Ej. 15"
+      required
+      min="1"
+      pattern="[0-9]+"
+    />
+    @if (campoCupos.invalid && (campoCupos.dirty || campoCupos.touched)) {
+      <small>Usa un entero desde 1.</small>
+    }
+  </label>
+
+  <button type="submit" [disabled]="formulario.invalid">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 5v14M5 12h14" />
+    </svg>
+    Agregar curso
+  </button>
+</form>

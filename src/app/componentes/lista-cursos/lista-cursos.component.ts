@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
-import { Curso } from '../../modelos/curso';
+import { Curso, NuevoCurso } from '../../modelos/curso';
+import { FormularioCurso } from '../formulario-curso/formulario-curso.component';
 import { TarjetaCurso } from '../tarjeta-curso/tarjeta-curso.component';
 
 @Component({
   selector: 'app-lista-cursos',
-  imports: [TarjetaCurso],
+  imports: [FormularioCurso, TarjetaCurso],
   templateUrl: './lista-cursos.component.html',
   styleUrl: './lista-cursos.component.css',
 })
@@ -31,6 +32,18 @@ export class ListaCursos {
   ];
 
   busqueda = '';
+  private siguienteId = this.cursos.length + 1;
+
+  agregarCurso(nuevo: NuevoCurso): void {
+    // Ponemos el curso al inicio y quitamos el filtro para que quede a la vista.
+    this.cursos.unshift({ id: this.siguienteId, ...nuevo, imagen: 'curso.webp' });
+    this.siguienteId++;
+    this.busqueda = '';
+  }
+
+  eliminarCurso(id: number): void {
+    this.cursos = this.cursos.filter((curso) => curso.id !== id);
+  }
 
   get cursosFiltrados(): Curso[] {
     const texto = this.normalizar(this.busqueda.trim());

@@ -1,4 +1,7 @@
 article {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   overflow: hidden;
   background: white;
   border: 1px solid var(--borde);
@@ -14,7 +17,11 @@ article {
 }
 
 .contenido {
-  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 18px 20px;
+  overflow-wrap: anywhere;
 }
 
 h2 {
@@ -22,13 +29,24 @@ h2 {
   letter-spacing: -0.035em;
 }
 
+.datos,
 .docente,
-.inscripcion,
-.cupos,
-button {
+.acciones,
+.cupos {
   display: flex;
   align-items: center;
   gap: 7px;
+}
+
+.datos {
+  flex: 1;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.datos > div {
+  flex: 1 1 130px;
 }
 
 .docente {
@@ -37,14 +55,15 @@ button {
   color: var(--secundario);
 }
 
-.inscripcion {
+.acciones {
   justify-content: space-between;
-  margin-top: 18px;
-  padding-top: 16px;
+  margin-top: 15px;
+  padding-top: 14px;
   border-top: 1px solid #ededf4;
 }
 
 .cupos {
+  max-width: 100%;
   padding: 6px 10px;
   color: #067255;
   background: #e6f8f0;
@@ -64,35 +83,14 @@ button {
   background: #ffedef;
 }
 
-button {
-  padding: 11px 17px;
-  border: none;
-  border-radius: 10px;
-  color: white;
-  background: var(--primario);
-  font-size: 15px;
-  font-weight: 650;
-  cursor: pointer;
-  transition: background 150ms;
+.eliminar {
+  color: #be344b;
+  background: transparent;
+  padding: 11px 9px;
 }
 
-button:hover {
-  background: #4d2acb;
-}
-
-button:active {
-  background: #3e20a6;
-}
-
-button:focus-visible {
-  outline: 3px solid #a898f3;
-  outline-offset: 3px;
-}
-
-button:disabled {
-  background: #edeef4;
-  color: #73758a;
-  cursor: not-allowed;
+.eliminar:hover {
+  background: #fff0f2;
 }
 
 @media (max-width: 360px) {

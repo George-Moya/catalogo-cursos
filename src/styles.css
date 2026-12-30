@@ -32,9 +32,45 @@ input {
 svg {
   width: 18px;
   height: 18px;
+  flex-shrink: 0;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 17px;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  background: var(--primario);
+  font-size: 15px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 150ms;
+}
+
+button:hover {
+  background: #4d2acb;
+}
+
+button:active {
+  background: #3e20a6;
+}
+
+button:focus-visible {
+  outline: 3px solid #a898f3;
+  outline-offset: 3px;
+}
+
+button:disabled {
+  background: #edeef4;
+  color: #65677c;
+  cursor: not-allowed;
 }
