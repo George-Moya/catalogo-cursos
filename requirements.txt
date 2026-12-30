@@ -1,0 +1,7 @@
+# Requisitos del proyecto Angular
+# Entorno probado con Node.js 24.22.0 y npm 11.19.1.
+# Angular 22.3.4, Angular CLI 22.3.2 y TypeScript 6.0.3 se instalan localmente.
+#
+# npm ci instala las dependencias definidas en package.json y package-lock.json.
+# npm start inicia el servidor de desarrollo.
+# Este archivo es informativo. El proyecto se instala con npm.

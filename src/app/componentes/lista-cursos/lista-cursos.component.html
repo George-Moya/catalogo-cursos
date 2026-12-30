@@ -1,0 +1,28 @@
+<div class="encabezado">
+  <div>
+    <h1>Catálogo de cursos</h1>
+    <p>Elige un curso y reserva tu cupo.</p>
+  </div>
+
+  <label class="buscador">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="10.5" cy="10.5" r="7.5" />
+      <path d="m16 16 5 5" />
+    </svg>
+    <input
+      #buscador
+      type="search"
+      aria-label="Buscar curso o docente"
+      placeholder="Buscar curso o docente"
+      (input)="busqueda = buscador.value"
+    />
+  </label>
+</div>
+
+<section class="cursos" aria-label="Cursos">
+  @for (curso of cursosFiltrados; track curso.id) {
+    <app-tarjeta-curso [curso]="curso" />
+  } @empty {
+    <p class="sin-resultados" role="status">No se encontraron cursos. Prueba con otro nombre.</p>
+  }
+</section>
